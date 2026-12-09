@@ -38,6 +38,14 @@
     .unit { padding:18px 10px; background:rgba(6,31,56,.92); color:var(--cream); border:1px solid rgba(215,150,60,.28); }
     .number { display:block; font-size:clamp(2.5rem, 7vw, 4.7rem); line-height:1; color:#f5c66e; }
     .label { display:block; margin-top:8px; color:#b9c7c5; font:11px/1.2 Arial, sans-serif; letter-spacing:.16em; text-transform:uppercase; }
+    .final-message { display:none; margin:42px auto 30px; color:#f8d58b; font-size:clamp(2rem, 6vw, 4rem); line-height:1.05; }
+    .is-finished .countdown { display:none; }
+    .is-finished .final-message { display:block; }
+    .streamers { pointer-events:none; position:fixed; inset:0; z-index:5; overflow:hidden; }
+    .streamer { position:absolute; top:-12vh; width:9px; height:30px; opacity:0; background:var(--gold); animation:fall 4.8s linear forwards; }
+    .streamer:nth-child(3n) { background:var(--red); }
+    .streamer:nth-child(3n + 1) { background:#f1e3d0; }
+    @keyframes fall { 0% { transform:translate3d(0, -10vh, 0) rotate(0deg); opacity:1; } 100% { transform:translate3d(var(--drift), 115vh, 0) rotate(720deg); opacity:.95; } }
     .date-note { margin:26px 0 0; color:#f5d89c; font:13px/1.5 Arial, sans-serif; }
     footer { margin-top:42px; color:#f7dca3; font:12px Arial, sans-serif; }
     @media (min-width:640px) { .countdown { grid-template-columns:repeat(4,1fr); } }
@@ -58,15 +66,40 @@
           <div class="unit"><span class="number" id="minutes">—</span><span class="label">Minutos</span></div>
           <div class="unit"><span class="number" id="seconds">—</span><span class="label">Segundos</span></div>
         </div>
+        <p class="final-message" id="final-message">disfruta tu viaje, Antares :-)</p>
       </section>
     </main>
   </div>
   <script>
     const target = new Date('2026-12-11T18:00:00-05:00').getTime();
+    const countdown = document.querySelector('.countdown');
+    const finalMessage = document.querySelector('#final-message');
+    let celebrationShown = false;
+    function celebrate() {
+      if (celebrationShown) return;
+      celebrationShown = true;
+      document.body.classList.add('is-finished');
+      const streamers = document.createElement('div');
+      streamers.className = 'streamers';
+      for (let i = 0; i < 72; i += 1) {
+        const piece = document.createElement('span');
+        piece.className = 'streamer';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.setProperty('--drift', `${(Math.random() - .5) * 180}px`);
+        piece.style.animationDelay = `${Math.random() * 2.2}s`;
+        piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+        streamers.appendChild(piece);
+      }
+      document.body.appendChild(streamers);
+    }
     function render() {
+      if (new URLSearchParams(window.location.search).get('prueba') === 'fin') {
+        celebrate();
+        return;
+      }
       const remaining = target - Date.now();
       if (remaining <= 0) {
-        ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '0');
+        celebrate();
         return;
       }
       const totalSeconds = Math.floor(remaining / 1000);
