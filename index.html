@@ -52,19 +52,15 @@
           <div class="unit"><span class="number" id="minutes">—</span><span class="label">Minutos</span></div>
           <div class="unit"><span class="number" id="seconds">—</span><span class="label">Segundos</span></div>
         </div>
-        <p class="date-note" id="date-note">Destino: Egipto · Viernes 11 de diciembre, 6:00 p. m.</p>
       </section>
-      <footer>Hecho para soñar con el próximo destino.</footer>
     </main>
   </div>
   <script>
     const target = new Date('2026-12-11T18:00:00-05:00').getTime();
-    const note = document.querySelector('#date-note');
     function render() {
       const remaining = target - Date.now();
       if (remaining <= 0) {
         ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '0');
-        note.textContent = '¡Ya estás en Egipto! ✨';
         return;
       }
       const totalSeconds = Math.floor(remaining / 1000);
@@ -72,7 +68,6 @@
       document.getElementById('hours').textContent = Math.floor(totalSeconds % 86400 / 3600).toString().padStart(2, '0');
       document.getElementById('minutes').textContent = Math.floor(totalSeconds % 3600 / 60).toString().padStart(2, '0');
       document.getElementById('seconds').textContent = (totalSeconds % 60).toString().padStart(2, '0');
-      note.textContent = `Cuenta regresiva para el ${new Date(target).toLocaleString('es-CO', { dateStyle:'long', timeStyle:'short' })}.`;
     }
     render();
     setInterval(render, 1000);
