@@ -7,10 +7,10 @@
   <meta name="description" content="Un contador sencillo para saber cuánto falta para tu viaje a Egipto.">
   <meta name="theme-color" content="#132a3a">
   <style>
-    :root { --night:#081923; --ink:#173344; --sand:#f4e6c8; --gold:#d99d45; --cream:#fffaf0; --muted:#7b6d5a; --blue:#163d4b; }
+    :root { --night:#102b3a; --ink:#173344; --sand:#ead0a0; --gold:#d59a43; --cream:#fff8e9; --muted:#77614a; --blue:#214f62; }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; color:var(--ink); background:var(--cream); font-family: Georgia, 'Times New Roman', serif; }
-    .shell { min-height:100vh; display:grid; place-items:center; padding:24px; overflow:hidden; position:relative; background: radial-gradient(circle at 78% 14%, #f5d37e 0 3%, rgba(245,211,126,.25) 7%, transparent 23%), linear-gradient(165deg, #06131c 0%, #123645 53%, #b1783e 100%); }
+    .shell { min-height:100vh; display:grid; place-items:center; padding:24px; overflow:hidden; position:relative; background:linear-gradient(180deg, rgba(8,29,42,.34), rgba(32,23,16,.5)), url('https://cms.w2m.com/.imaging/undefined/Sites/azulmarino/blog/10-cosas-que-ver-en-egipto/egipto-1.jpg?v=1739204565735') center/cover no-repeat fixed; }
     .shell::marker { content:""; }
     .shell .sky { position:absolute; inset:0; opacity:.65; background-image:radial-gradient(circle, #f9dfa2 0 1px, transparent 1.5px), radial-gradient(circle, #f9dfa2 0 1px, transparent 1.5px); background-size:113px 97px, 173px 151px; background-position:19px 12px, 67px 43px; }
     .pyramids { position:absolute; left:-5%; right:-5%; bottom:-2px; height:39%; background:linear-gradient(135deg, transparent 0 49.5%, rgba(9,21,25,.9) 50% 50.5%, transparent 51%) 4% 0/46% 100% no-repeat, linear-gradient(45deg, transparent 0 49.5%, rgba(9,21,25,.9) 50% 50.5%, transparent 51%) 4% 0/46% 100% no-repeat, linear-gradient(135deg, transparent 0 49.5%, rgba(9,21,25,.75) 50% 50.5%, transparent 51%) 78% 25%/38% 75% no-repeat, linear-gradient(45deg, transparent 0 49.5%, rgba(9,21,25,.75) 50% 50.5%, transparent 51%) 78% 25%/38% 75% no-repeat; opacity:.9; }
@@ -18,7 +18,7 @@
     .shell::before { width:420px; height:420px; right:-170px; top:-150px; }
     .shell::after { width:250px; height:250px; left:-120px; bottom:-100px; }
     main { width:min(100%, 920px); position:relative; z-index:1; }
-    .card { background:linear-gradient(150deg, rgba(7,27,37,.91), rgba(16,57,70,.86)); border:1px solid rgba(239,191,105,.5); box-shadow:0 24px 70px rgba(0,0,0,.38); padding:clamp(28px, 7vw, 72px); text-align:center; color:#fff7e7; }
+    .card { background:linear-gradient(150deg, rgba(12,42,56,.91), rgba(38,67,72,.84)); border:1px solid rgba(239,191,105,.62); box-shadow:0 24px 70px rgba(0,0,0,.42); padding:clamp(28px, 7vw, 72px); text-align:center; color:#fff7e7; backdrop-filter:blur(2px); }
     .eyebrow { color:var(--gold); letter-spacing:.24em; text-transform:uppercase; font:700 12px/1.4 Arial, sans-serif; }
     .brand { display:block; margin-top:20px; color:#f5cb7d; font:700 14px/1.2 Arial, sans-serif; letter-spacing:.34em; text-transform:uppercase; }
     h1 { margin:18px 0 14px; color:#fff4d9; font-size:clamp(2.8rem, 8vw, 6.6rem); line-height:.92; font-weight:400; text-shadow:0 3px 24px rgba(0,0,0,.3); }
@@ -45,7 +45,7 @@
         <span class="brand">Antares CCT-89</span>
         <div class="eyebrow">Próxima aventura</div>
         <h1 id="title">¿Cuánto falta<br>para Egipto?</h1>
-        <p class="intro">Cada día es un paso más cerca de las pirámides, el Nilo y una historia que lleva miles de años esperando. Y que vivas el mejor fin de semana de tu vida, donde te graduarás como un PL en excelencia.</p>
+        <p class="intro">Cada día nos acerca a las pirámides, al Nilo y a una historia que lleva miles de años esperando. Prepárate para vivir el mejor fin de semana de tu vida y graduarte como un PL de excelencia.</p>
         <div class="countdown" aria-live="polite">
           <div class="unit"><span class="number" id="days">—</span><span class="label">Días</span></div>
           <div class="unit"><span class="number" id="hours">—</span><span class="label">Horas</span></div>
